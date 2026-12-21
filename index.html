@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai layover: Colombo to Adelaide</title>
+<style>
+:root{color-scheme:light;--ink:#16181d;--soft:#7a808a;--line:#eceef1;--acc:#2f6f6a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:auto;padding:28px 20px 48px}
+h1{font-size:2.4rem;font-weight:300;letter-spacing:-.03em;margin:0 0 4px}
+h2{font-size:1.15rem;font-weight:600;margin:40px 0 12px}
+p{margin:4px 0}
+.small{font-size:.85rem;color:var(--soft)}
+.clocks{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line);padding:16px 0}
+.clocks div+div{border-left:1px solid var(--line)}
+.clocks b{display:block;font-size:1.25rem;font-weight:400;font-variant-numeric:tabular-nums}
+.clocks span{font-size:.78rem;color:var(--soft)}
+label{display:flex;align-items:center;border-bottom:1px solid var(--line);transition:border-color .25s}
+label:focus-within{border-color:var(--acc)}
+label span{width:56px;color:var(--soft)}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:300 1.6rem inherit;font-family:inherit;padding:10px 0;text-align:right}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:70px 1fr;gap:18px;position:relative;padding:12px 0}
+li b{font-weight:500;font-size:.9rem;white-space:nowrap;text-align:right}
+li::before{content:"";position:absolute;left:79px;top:0;bottom:0;width:1px;background:var(--line)}
+li::after{content:"";position:absolute;left:76px;top:20px;width:7px;height:7px;border-radius:50%;background:#fff;border:1px solid #b9bec6}
+.k::after{background:var(--acc);border-color:var(--acc)}
+.z{color:var(--soft);padding:5px 0}
+.z::after{top:13px}
+ul{padding-left:18px}
+#warn{background:#fff4d6;padding:12px;border-radius:8px}
+header,.clocks,li,h2{animation:up .6s ease both}
+li:nth-child(2){animation-delay:.05s}li:nth-child(3){animation-delay:.1s}li:nth-child(4){animation-delay:.15s}li:nth-child(n+5){animation-delay:.2s}
+@supports (animation-timeline:view()){li,h2{animation-timeline:view();animation-range:entry 0% entry 90%;animation-delay:0s!important}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:6px 0}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.ic{width:44px;height:44px;padding:10px}
+svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#simple{margin-top:20px}
+#simple[aria-pressed=true]{background:var(--ink);color:#fff}
+.pop{position:fixed;inset:0;z-index:5;background:#0005;display:flex;align-items:flex-start;justify-content:center;padding:70px 16px}
+[hidden]{display:none!important}
+.pop>div{background:#fff;width:100%;max-width:420px;max-height:100%;overflow:auto;border-radius:18px;padding:18px;animation:up .25s ease}
+.x{float:right;padding:4px 12px}
+.blk{display:flex;gap:14px;border:2px solid var(--ink);border-radius:10px;padding:14px;margin:8px 0;font-weight:800;font-size:1.1rem}
+.blk span{min-width:62px;white-space:nowrap}
+.key{background:var(--ink);color:#fff}
+h1{font-size:2rem}
+nav #simple{margin:0 auto 0 0;height:44px}
+.card{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border-radius:14px;margin:8px 0;padding:16px;text-align:center}
+.card svg{width:30px;height:30px}
+.card [lang=ar]{font-size:1.1rem}
+.card strong{display:block;font-size:1.8rem}
+.card.big{position:fixed;inset:0;margin:0;border-radius:0;z-index:9;justify-content:center}
+.card.big svg{width:64px;height:64px}
+.card.big strong{font-size:2.6rem}
+.now{outline:3px solid #e8590c;outline-offset:-1px;border-radius:10px}
+.now>div::before,.blk.now::after{content:"YOU ARE HERE";display:block;color:#e8590c;background:#fff;font-size:.75rem;font-weight:800;width:max-content;padding:0 6px;border-radius:4px}
+.blk.now{flex-wrap:wrap}.blk.now::after{width:100%}
+.sub{display:none;color:var(--soft);font-size:.9rem}
+body.subs .sub{display:block}
+#subs{display:block;margin:28px auto 0}
+#subs[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<button id="simple" aria-pressed="false">Simple</button>
+<button class="ic" data-p="pt" aria-label="Taxi cards"><svg viewBox="0 0 24 24"><path d="M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2M10 7V4h4v3"/></svg></button>
+<button class="ic" data-p="pc" aria-label="World clocks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+<button class="ic" data-p="pm" aria-label="Money converter"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M16 12h0M8 16h1M12 16h0M16 16h0"/></svg></button>
+</nav>
+<div class="pop" id="pt" hidden><div><button class="x">Close</button><h3>Show the driver</h3><p class="small">Tap a card to make it big</p><button class="card"><svg viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M7 11h.1M11 14v-4h7a3 3 0 0 1 3 3v1"/></svg><span>Premier Inn Dubai Airport hotel</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>فندق بريمير إن مطار دبي الدولي</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg><span>The Dubai Mall</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>دبي مول</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M12 2v5M9 21V11l3-4 3 4v10M6 21h12"/></svg><span>Burj Khalifa</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>برج خليفة</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M12 20V8M12 8C9 3 6 6 6 10M12 8c3-5 6-2 6 2M4 20h16"/></svg><span>Dubai Fountain</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>نافورة دبي</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span>Dubai Waterfall</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>شلال دبي داخل دبي مول</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M4 10h16v11H4zM3 10l2-6h14l2 6M10 21v-6h4v6"/></svg><span>Souk Al Bahar</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>سوق البحار</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M5 3h14v18M5 3v18M9 7h6v14M9 7v14"/></svg><span>Dubai Frame</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>برواز دبي</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M3 13l18-8-6 16-3-6z"/></svg><span>Terminal 3 Departures</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>مطار دبي الدولي مبنى ٣ المغادرون</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M4 21V3h5v18M15 21V3h5v18M9 8h6"/></svg><span>Address Sky View</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>العنوان سكاي فيو</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M3 12c4-7 11-7 15 0-4 7-11 7-15 0zM18 12l4-4v8zM7 11h.1"/></svg><span>Dubai Aquarium</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>دبي أكواريوم داخل دبي مول</strong></span></button><button class="card"><svg viewBox="0 0 24 24"><path d="M12 3l6 9H6zM12 12v9M5 21h14"/></svg><span>Burj Park</span><span lang="ar" dir="rtl">من فضلك خذني إلى<strong>برج بارك</strong></span></button></div></div>
+<div class="pop" id="pc" hidden><div><button class="x">Close</button><h3>Time right now</h3><div class="clocks">
+<div><span>Dubai</span><b id="t0">--</b><span id="d0"></span></div>
+<div><span>Colombo</span><b id="t1">--</b><span id="d1"></span></div>
+<div><span>Adelaide</span><b id="t2">--</b><span id="d2"></span></div>
+</div></div></div>
+<div class="pop" id="pm" hidden><div><button class="x">Close</button><h3>Money converter</h3><label><span>AUD</span><input id="AUD" inputmode="decimal" placeholder="0"></label>
+<label><span>LKR</span><input id="LKR" inputmode="decimal" placeholder="0"></label>
+<label><span>AED</span><input id="AED" inputmode="decimal" placeholder="0"></label>
+</div></div>
+
+<header><h1>Dubai</h1><p class="small">28 to 29 Jan 2027</p></header>
+<p id="warn">Buttons, clocks and converter are off in this preview. Open this file in a web browser.</p>
+
+<div id="full">
+<p class="small">Dubai time<br>Book hotel from 27 Jan</p>
+<h2>Thursday 28 January</h2><ol><li data-t="155" class="k"><b>2:35 AM</b><div><strong>Land at Terminal 2</strong><div class="sub">Follow Transfers signs not Baggage Claim</div></div></li><li data-t="180" class=""><b>3:00 AM</b><div><strong>Free bus to Terminal 3</strong></div></li><li data-t="220" class=""><b>3:40 AM</b><div><strong>Immigration and visa</strong><div class="sub">Follow Arrivals signs and walk past baggage belts</div></div></li><li data-t="255" class=""><b>4:15 AM</b><div><strong>Free hotel shuttle</strong><div class="sub">Level 2 outside at Buses and Shuttles</div></div></li><li data-t="300" class=""><b>5:00 AM</b><div><strong>Check in and sleep</strong></div></li><li data-t="360" class=""><b>6 AM</b><div><strong>Sleep</strong></div></li><li data-t="420" class=""><b>7 AM</b><div><strong>Sleep</strong></div></li><li data-t="480" class=""><b>8 AM</b><div><strong>Sleep</strong></div></li><li data-t="540" class=""><b>9 AM</b><div><strong>Sleep</strong></div></li><li data-t="600" class=""><b>10 AM</b><div><strong>Sleep</strong></div></li><li data-t="660" class=""><b>11 AM</b><div><strong>Wake up and pack</strong></div></li><li data-t="720" class="k"><b>12 PM</b><div><strong>Check out and store bags</strong><div class="sub">Free luggage room at reception</div></div></li><li data-t="735" class="k"><b>12:15 PM</b><div><strong>Taxi to Dubai Frame</strong><div class="sub">Catch at hotel front doors<br>10 min and AED 25 to 35</div></div></li><li data-t="755" class=""><b>12:35 PM</b><div><strong>Dubai Frame</strong><div class="sub">1 PM ticket <a href="https://www.dubaiframe.ae/en/plan-your-visit">Tickets</a></div></div></li><li data-t="825" class="k"><b>1:45 PM</b><div><strong>Taxi to Sky Views</strong><div class="sub">Catch outside Frame Gate 4<br>15 min and AED 20 to 30</div></div></li><li data-t="845" class=""><b>2:05 PM</b><div><strong>Sky Views and Glass Slide</strong><div class="sub">2:15 PM ticket <a href="https://www.skyviewsdubai.com/observatory/">Tickets</a></div></div></li><li data-t="915" class=""><b>3:15 PM</b><div><strong>Walk to Dubai Mall</strong><div class="sub">Level 2 Metro Link Bridge</div></div></li><li data-t="930" class=""><b>3:30 PM</b><div><strong>Lunch and aquarium</strong><div class="sub">See the waterfall too <a href="https://www.thedubaiaquarium.com/tickets/book-tickets/">Tickets</a></div></div></li><li data-t="1005" class="k"><b>4:45 PM</b><div><strong>Burj Khalifa</strong><div class="sub">5 PM ticket on Lower Ground floor <a href="https://ticket.atthetop.ae/experiences/at-the-top-burj-khalifa/">Tickets</a></div></div></li><li data-t="1020" class=""><b>5 PM</b><div><strong>Burj Khalifa sunset</strong></div></li><li data-t="1110" class=""><b>6:30 PM</b><div><strong>Fountain and Burj Park</strong><div class="sub">Shows every 30 min</div></div></li><li data-t="1140" class=""><b>7 PM</b><div><strong>Dinner</strong><div class="sub">Souk Al Bahar or the mall</div></div></li><li data-t="1200" class=""><b>8 PM</b><div><strong>Fountain and photos</strong></div></li><li data-t="1275" class="k"><b>9:15 PM</b><div><strong>Taxi to hotel</strong><div class="sub">Catch at Lower Ground Cinema Parking Taxi Rank<br>20 min and AED 45 to 60</div></div></li><li data-t="1305" class=""><b>9:45 PM</b><div><strong>Collect bags</strong></div></li><li data-t="1350" class="k"><b>10:30 PM</b><div><strong>Free shuttle to Terminal 3</strong><div class="sub">Hotel main entrance<br>Backup 11 PM</div></div></li><li data-t="1380" class=""><b>11 PM</b><div><strong>Passport and security</strong><div class="sub">Skip check in counters</div></div></li></ol><h2>Friday 29 January</h2><ol><li data-t="1440" class=""><b>12 AM</b><div><strong>Go to gate</strong></div></li><li data-t="1500" class="k"><b>1 AM</b><div><strong>Boarding EK 440</strong></div></li><li data-t="1560" class="k"><b>2 AM</b><div><strong>Fly to Adelaide</strong></div></li></ol>
+</div>
+<div id="quick" hidden>
+<h2>Thursday 28 January</h2><div data-t="155" class="blk key"><span>2:35 AM</span>LAND T2 GO TRANSFERS</div><div data-t="180" class="blk"><span>3:00 AM</span>BUS TO T3</div><div data-t="220" class="blk"><span>3:40 AM</span>IMMIGRATION AND VISA</div><div data-t="255" class="blk"><span>4:15 AM</span>HOTEL SHUTTLE L2</div><div data-t="300" class="blk"><span>5:00 AM</span>CHECK IN AND SLEEP</div><div data-t="360" class="blk"><span>6 AM</span>SLEEP</div><div data-t="420" class="blk"><span>7 AM</span>SLEEP</div><div data-t="480" class="blk"><span>8 AM</span>SLEEP</div><div data-t="540" class="blk"><span>9 AM</span>SLEEP</div><div data-t="600" class="blk"><span>10 AM</span>SLEEP</div><div data-t="660" class="blk"><span>11 AM</span>WAKE UP AND PACK</div><div data-t="720" class="blk key"><span>12 PM</span>CHECK OUT STORE BAGS</div><div data-t="735" class="blk key"><span>12:15 PM</span>TAXI TO FRAME</div><div data-t="755" class="blk"><span>12:35 PM</span>DUBAI FRAME</div><div data-t="825" class="blk key"><span>1:45 PM</span>TAXI TO SKY VIEWS</div><div data-t="845" class="blk"><span>2:05 PM</span>SKY VIEWS</div><div data-t="915" class="blk"><span>3:15 PM</span>WALK TO MALL</div><div data-t="930" class="blk"><span>3:30 PM</span>LUNCH AND AQUARIUM</div><div data-t="1005" class="blk key"><span>4:45 PM</span>BURJ KHALIFA</div><div data-t="1020" class="blk"><span>5 PM</span>BURJ SUNSET</div><div data-t="1110" class="blk"><span>6:30 PM</span>FOUNTAIN AND PARK</div><div data-t="1140" class="blk"><span>7 PM</span>DINNER</div><div data-t="1200" class="blk"><span>8 PM</span>FOUNTAIN AND PHOTOS</div><div data-t="1275" class="blk key"><span>9:15 PM</span>TAXI TO HOTEL</div><div data-t="1305" class="blk"><span>9:45 PM</span>GET BAGS</div><div data-t="1350" class="blk key"><span>10:30 PM</span>SHUTTLE TO T3</div><div data-t="1380" class="blk"><span>11 PM</span>PASSPORT AND SECURITY</div><h2>Friday 29 January</h2><div data-t="1440" class="blk"><span>12 AM</span>GO TO GATE</div><div data-t="1500" class="blk key"><span>1 AM</span>BOARDING EK 440</div><div data-t="1560" class="blk key"><span>2 AM</span>FLY TO ADELAIDE</div>
+</div>
+<button id="subs" aria-pressed="false">Subheadings</button>
+</main>
+<script>
+document.getElementById("warn").style.display="none";
+var zones=["Asia/Dubai","Asia/Colombo","Australia/Adelaide"];
+function tick(){var n=new Date();zones.forEach(function(z,i){
+document.getElementById("t"+i).textContent=n.toLocaleTimeString("en-AU",{timeZone:z,hour:"numeric",minute:"2-digit"});
+document.getElementById("d"+i).textContent=n.toLocaleDateString("en-AU",{timeZone:z,weekday:"short",day:"numeric",month:"short"});});}
+tick();setInterval(tick,1000);
+
+/* units per 1 AED */
+var r={AED:1,AUD:1/2.378,LKR:90.96},last=null;
+function note(){}
+function convert(from){last=from;var v=parseFloat(document.getElementById(from).value.replace(/,/g,""));
+Object.keys(r).forEach(function(c){if(c!==from)document.getElementById(c).value=isNaN(v)?"":(v/r[from]*r[c]).toFixed(2);});}
+Object.keys(r).forEach(function(c){document.getElementById(c).addEventListener("input",function(){convert(c);});});
+note("Saved rate from 21 Dec 2026.");
+try{fetch("https://open.er-api.com/v6/latest/AED").then(function(a){return a.json();}).then(function(d){
+if(d.rates&&d.rates.AUD&&d.rates.LKR){r.AUD=d.rates.AUD;r.LKR=d.rates.LKR;
+note("Rate updated online ("+new Date(d.time_last_update_unix*1000).toLocaleDateString("en-AU")+").");if(last)convert(last);}}).catch(function(){});}catch(e){}
+document.querySelectorAll(".ic").forEach(function(b){b.onclick=function(){document.querySelectorAll(".pop").forEach(function(p){p.hidden=p.id!==b.getAttribute("data-p");});};});
+document.querySelectorAll(".pop").forEach(function(p){p.onclick=function(e){if(e.target===p||e.target.className==="x")p.hidden=true;};});
+var sb=document.getElementById("simple");sb.onclick=function(){var on=sb.getAttribute("aria-pressed")!=="true";sb.setAttribute("aria-pressed",on);document.getElementById("full").hidden=on;document.getElementById("quick").hidden=!on;};
+document.querySelectorAll(".card").forEach(function(c){c.onclick=function(){c.classList.toggle("big");};});
+var start=Date.UTC(2027,0,27,20);
+function here(){var m=(Date.now()-start)/6e4;["#full li","#quick .blk"].forEach(function(q){var all=document.querySelectorAll(q),i=-1;all.forEach(function(e,n){if(m>=+e.getAttribute("data-t"))i=n;});if(m>=1620)i=-1;all.forEach(function(e,n){e.classList.toggle("now",n===i);});});}
+here();setInterval(here,30000);
+var su=document.getElementById("subs");su.onclick=function(){var on=su.getAttribute("aria-pressed")!=="true";su.setAttribute("aria-pressed",on);document.body.classList.toggle("subs",on);if(on&&document.getElementById("full").hidden)document.getElementById("simple").onclick();};
+</script>
+</body>
+</html>
